@@ -99,9 +99,24 @@ header {
     align-items: center;
     margin-bottom: 14px;
 }
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.brand-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px -4px rgba(34, 211, 238, 0.55);
+    transition: transform 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.brand:hover .brand-icon {
+    transform: rotate(-8deg) scale(1.1);
+}
 h1 {
     font-weight: 800;
-    font-size: clamp(28px, 8vw, 40px);
+    font-size: clamp(26px, 7.5vw, 38px);
     background: var(--g);
     background-size: 200% 100%;
     -webkit-background-clip: text;
@@ -124,14 +139,119 @@ h1 {
     border-radius: 50%;
     border: 1px solid var(--ln);
     background: var(--card);
-    font-size: 20px;
+    color: var(--t);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
     backdrop-filter: blur(10px);
-    transition: transform 0.4s cubic-bezier(0.2, 1.6, 0.4, 1);
+    transition:
+        transform 0.35s cubic-bezier(0.2, 1.6, 0.4, 1),
+        border-color 0.25s,
+        box-shadow 0.25s,
+        color 0.25s;
+}
+.ib:hover {
+    transform: translateY(-2px) scale(1.06);
+    border-color: var(--b);
+    box-shadow: 0 8px 22px -8px var(--b);
 }
 .ib:active {
-    transform: rotate(200deg) scale(0.85);
+    transform: scale(0.88);
 }
+.ib .ico {
+    width: 21px;
+    height: 21px;
+    display: block;
+    overflow: visible;
+}
+.ib.pop-ico .ico {
+    animation: icoSwap 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+@keyframes icoSwap {
+    from {
+        opacity: 0;
+        transform: rotate(-110deg) scale(0.45);
+    }
+    to {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+    }
+}
+
+/* ---------- animated SVG icon micro-interactions ---------- */
+.ico-sun {
+    color: var(--d);
+    filter: drop-shadow(0 0 6px rgba(255, 179, 71, 0.45));
+}
+.ico-sun .rays {
+    transform-origin: 12px 12px;
+    animation: spinSlow 16s linear infinite;
+}
+.ib:hover .ico-sun .rays {
+    animation-duration: 4s;
+}
+@keyframes spinSlow {
+    to {
+        transform: rotate(360deg);
+    }
+}
+.ico-moon {
+    color: var(--b);
+    filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.45));
+    transform-origin: center;
+    animation: moonSway 4.2s ease-in-out infinite;
+}
+@keyframes moonSway {
+    0%,
+    100% {
+        transform: rotate(-6deg);
+    }
+    50% {
+        transform: rotate(8deg);
+    }
+}
+.ico-vol {
+    color: var(--c);
+    filter: drop-shadow(0 0 5px rgba(34, 211, 238, 0.35));
+}
+.ico-vol .w1 {
+    animation: wavePulse 1.8s ease-in-out infinite;
+}
+.ico-vol .w2 {
+    animation: wavePulse 1.8s ease-in-out 0.3s infinite;
+}
+@keyframes wavePulse {
+    0%,
+    100% {
+        opacity: 0.4;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+.ico-mute {
+    color: var(--m);
+}
+.ico-mute .slash {
+    stroke: var(--a);
+}
+.ico-dl {
+    color: var(--c);
+}
+.ico-dl .arrow {
+    animation: dlBounce 1.8s ease-in-out infinite;
+}
+@keyframes dlBounce {
+    0%,
+    100% {
+        transform: translateY(-1.5px);
+    }
+    50% {
+        transform: translateY(2px);
+    }
+}
+
 .card {
     background: var(--card);
     backdrop-filter: blur(18px);
@@ -187,7 +307,21 @@ input:focus {
     font-weight: 800;
     font-size: 18px;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     transition: 0.25s;
+}
+.seg-ico {
+    width: 17px;
+    height: 17px;
+    flex: none;
+    transition: transform 0.3s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.seg button:not(:disabled):hover .seg-ico,
+.seg .on .seg-ico {
+    transform: scale(1.14);
 }
 .seg .on {
     background: var(--g);
@@ -217,10 +351,27 @@ input:focus {
     font-weight: 800;
     font-size: 17px;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
     box-shadow: 0 12px 28px -10px var(--b);
     transition:
         transform 0.2s,
         background-position 0.6s;
+}
+.btn-ico {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    transition: transform 0.4s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+.btn:hover .ico-play,
+.btn:hover .ico-arrow {
+    transform: translateX(3px) scale(1.1);
+}
+.btn:hover .ico-spin {
+    transform: rotate(-360deg);
 }
 .btn:hover {
     background-position: 100% 0;
@@ -257,6 +408,11 @@ input:focus {
     border: 1px solid var(--ln);
     box-shadow: none;
     margin-top: 0;
+    font-size: 15px;
+    padding: 13px 10px;
+}
+.btn.ghost:hover {
+    border-color: var(--b);
 }
 .row {
     display: flex;
@@ -375,6 +531,37 @@ input:focus {
 .turn .mk {
     width: 34px;
     height: 34px;
+}
+.turn-ico {
+    width: 26px;
+    height: 26px;
+    flex: none;
+    overflow: visible;
+}
+.turn-ico.trophy-sm {
+    filter: drop-shadow(0 0 8px rgba(255, 179, 71, 0.65));
+    animation: bn 1.3s ease-in-out infinite;
+}
+.turn-ico.draw-sm {
+    filter: drop-shadow(0 0 7px rgba(34, 211, 238, 0.55));
+    animation: pulseSoft 1.6s ease-in-out infinite;
+}
+.turn-ico.cpu-think {
+    width: 20px;
+    height: 20px;
+    color: var(--c);
+    animation: pulseSoft 1s ease-in-out infinite;
+}
+@keyframes pulseSoft {
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.85;
+    }
+    50% {
+        transform: scale(1.16);
+        opacity: 1;
+    }
 }
 .turn.x span {
     background: linear-gradient(90deg, var(--a), var(--d));
@@ -537,12 +724,71 @@ input:focus {
     background: #fff;
 }
 #mi {
-    font-size: 68px;
-    animation: bn 1.2s ease-in-out infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 86px;
+    margin-bottom: 6px;
+}
+.modal-ico {
+    width: 74px;
+    height: 74px;
+    overflow: visible;
+}
+.modal-ico.trophy {
+    filter: drop-shadow(0 6px 18px rgba(255, 179, 71, 0.55));
+    animation: bn 1.6s ease-in-out infinite;
+}
+.modal-ico.party {
+    filter: drop-shadow(0 6px 18px rgba(255, 77, 141, 0.5));
+    animation: bn 1.4s ease-in-out infinite;
+}
+.modal-ico.draw {
+    filter: drop-shadow(0 6px 16px rgba(34, 211, 238, 0.5));
+    animation: pulseSoft 1.8s ease-in-out infinite;
+}
+.modal-ico.scales {
+    filter: drop-shadow(0 6px 16px rgba(139, 92, 246, 0.5));
+}
+.modal-ico.scales .beam {
+    transform-origin: 32px 18px;
+    animation: scalesTilt 2.4s ease-in-out infinite;
+}
+@keyframes scalesTilt {
+    0%,
+    100% {
+        transform: rotate(-7deg);
+    }
+    50% {
+        transform: rotate(7deg);
+    }
+}
+.modal-ico .sp1 {
+    transform-origin: center;
+    animation: twinkle 1.5s ease-in-out infinite;
+}
+.modal-ico .sp2 {
+    transform-origin: center;
+    animation: twinkle 1.5s ease-in-out 0.45s infinite;
+}
+.modal-ico .sp3 {
+    transform-origin: center;
+    animation: twinkle 1.5s ease-in-out 0.9s infinite;
+}
+@keyframes twinkle {
+    0%,
+    100% {
+        opacity: 0.25;
+        transform: scale(0.75);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
 }
 @keyframes bn {
     50% {
-        transform: translateY(-10px) rotate(6deg) scale(1.1);
+        transform: translateY(-9px) rotate(4deg) scale(1.07);
     }
 }
 .mc h2 {
@@ -598,16 +844,21 @@ input:focus-visible {
 
 .hero {
     display: block;
-    width: 88px;
-    height: 88px;
-    margin: -4px auto 4px;
+    width: 92px;
+    height: 92px;
+    margin: -4px auto 6px;
     border-radius: 24px;
-    box-shadow: 0 10px 30px -8px var(--b);
+    box-shadow:
+        0 10px 30px -8px var(--b),
+        0 0 22px -6px rgba(34, 211, 238, 0.45);
     animation: bn 3s ease-in-out infinite;
 }
 #md button {
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1.1;
+    padding: 10px 6px;
+    flex-direction: column;
+    gap: 5px;
 }
 .seg button:disabled {
     opacity: 0.45;

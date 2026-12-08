@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" width="900" height="260" role="img" aria-label="Arcade Tac Tic-Tac-Toe Animated Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09061a"/>
+      <stop offset="55%" stop-color="#17103c"/>
+      <stop offset="100%" stop-color="#0d1433"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="50%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#ff4d8d"/>
+    </linearGradient>
+    <linearGradient id="xGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff4d8d"/>
+      <stop offset="100%" stop-color="#ffb347"/>
+    </linearGradient>
+    <linearGradient id="oGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="winGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff4d8d"/>
+      <stop offset="50%" stop-color="#ffb347"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softBlur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="32"/>
+    </filter>
+    <style>
+      .title { font: 800 44px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: url(#titleGrad); }
+      .sub { font: 500 15px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #b8b0e0; }
+      .badge-txt { font: 700 12px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #eef2ff; }
+      .grid-line { stroke: rgba(255,255,255,0.22); stroke-width: 3; stroke-linecap: round; }
+      .mark-x { fill: none; stroke: url(#xGrad); stroke-width: 5.5; stroke-linecap: round; stroke-dasharray: 42; stroke-dashoffset: 42; }
+      .mark-o { fill: none; stroke: url(#oGrad); stroke-width: 5.5; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+      .win-line { fill: none; stroke: url(#winGrad); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 220; stroke-dashoffset: 220; filter: url(#glow); }
+
+      @keyframes drawX1 { 0%, 6% { stroke-dashoffset: 42; } 14%, 84% { stroke-dashoffset: 0; } 92%, 100% { stroke-dashoffset: 42; } }
+      @keyframes drawO1 { 0%, 18% { stroke-dashoffset: 100; } 28%, 84% { stroke-dashoffset: 0; } 92%, 100% { stroke-dashoffset: 100; } }
+      @keyframes drawX2 { 0%, 30% { stroke-dashoffset: 42; } 38%, 84% { stroke-dashoffset: 0; } 92%, 100% { stroke-dashoffset: 42; } }
+      @keyframes drawO2 { 0%, 42% { stroke-dashoffset: 100; } 52%, 84% { stroke-dashoffset: 0; } 92%, 100% { stroke-dashoffset: 100; } }
+      @keyframes drawX3 { 0%, 54% { stroke-dashoffset: 42; } 62%, 84% { stroke-dashoffset: 0; } 92%, 100% { stroke-dashoffset: 42; } }
+      @keyframes drawWin { 0%, 64% { stroke-dashoffset: 220; opacity: 0; } 66% { opacity: 1; } 76%, 84% { stroke-dashoffset: 0; opacity: 1; } 92%, 100% { stroke-dashoffset: 220; opacity: 0; } }
+      @keyframes floatOrb { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(18px, -12px); } }
+
+      .x1 { animation: drawX1 7s ease-in-out infinite; }
+      .o1 { animation: drawO1 7s ease-in-out infinite; }
+      .x2 { animation: drawX2 7s ease-in-out infinite; }
+      .o2 { animation: drawO2 7s ease-in-out infinite; }
+      .x3 { animation: drawX3 7s ease-in-out infinite; }
+      .wl { animation: drawWin 7s ease-in-out infinite; }
+      .orb1 { animation: floatOrb 8s ease-in-out infinite; }
+      .orb2 { animation: floatOrb 10s ease-in-out reverse infinite; }
+    </style>
+  </defs>
+
+  <rect width="900" height="260" rx="22" fill="url(#bgGrad)"/>
+  <rect x="1" y="1" width="898" height="258" rx="21" fill="none" stroke="rgba(139,92,246,0.35)" stroke-width="2"/>
+
+  <!-- Ambient glowing orbs -->
+  <circle class="orb1" cx="140" cy="40" r="85" fill="#22d3ee" opacity="0.22" filter="url(#softBlur)"/>
+  <circle class="orb2" cx="760" cy="220" r="95" fill="#ff4d8d" opacity="0.24" filter="url(#softBlur)"/>
+  <circle cx="480" cy="130" r="70" fill="#8b5cf6" opacity="0.18" filter="url(#softBlur)"/>
+
+  <!-- Left Copy -->
+  <g transform="translate(48, 66)">
+    <text class="title" x="0" y="34">Arcade Tac</text>
+    <text class="sub" x="2" y="64">Neon Tic-Tac-Toe · 5-Level Minimax AI · Series Mode · Offline PWA</text>
+    <text class="sub" x="2" y="88" opacity="0.78">Plain HTML, CSS &amp; JavaScript — Animated SVG Icons &amp; Zero Build Step</text>
+
+    <!-- Feature Badges -->
+    <g transform="translate(0, 114)">
+      <rect x="0" y="0" width="128" height="30" rx="15" fill="rgba(34,211,238,0.14)" stroke="#22d3ee" stroke-opacity="0.5"/>
+      <circle cx="16" cy="15" r="4" fill="#22d3ee">
+        <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <text class="badge-txt" x="28" y="19">5-Level AI</text>
+
+      <rect x="140" y="0" width="136" height="30" rx="15" fill="rgba(139,92,246,0.16)" stroke="#8b5cf6" stroke-opacity="0.55"/>
+      <circle cx="156" cy="15" r="4" fill="#8b5cf6">
+        <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" begin="0.5s" repeatCount="indefinite"/>
+      </circle>
+      <text class="badge-txt" x="168" y="19">Installable PWA</text>
+
+      <rect x="288" y="0" width="138" height="30" rx="15" fill="rgba(255,77,141,0.15)" stroke="#ff4d8d" stroke-opacity="0.55"/>
+      <circle cx="304" cy="15" r="4" fill="#ff4d8d">
+        <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" begin="1s" repeatCount="indefinite"/>
+      </circle>
+      <text class="badge-txt" x="316" y="19">Animated SVGs</text>
+    </g>
+  </g>
+
+  <!-- Right Live Animated Board -->
+  <g transform="translate(650, 34)">
+    <rect x="0" y="0" width="192" height="192" rx="24" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+
+    <!-- Grid lines -->
+    <line class="grid-line" x1="68" y1="20" x2="68" y2="172"/>
+    <line class="grid-line" x1="124" y1="20" x2="124" y2="172"/>
+    <line class="grid-line" x1="20" y1="68" x2="172" y2="68"/>
+    <line class="grid-line" x1="20" y1="124" x2="172" y2="124"/>
+
+    <!-- Cell (0,0) X1 -->
+    <g filter="url(#glow)">
+      <path class="mark-x x1" d="M29 29 L55 55"/>
+      <path class="mark-x x1" d="M55 29 L29 55"/>
+    </g>
+    <!-- Cell (0,1) O1 -->
+    <circle class="mark-o o1" cx="96" cy="42" r="14" filter="url(#glow)"/>
+    <!-- Cell (1,1) X2 -->
+    <g filter="url(#glow)">
+      <path class="mark-x x2" d="M83 83 L109 109"/>
+      <path class="mark-x x2" d="M109 83 L83 109"/>
+    </g>
+    <!-- Cell (2,0) O2 -->
+    <circle class="mark-o o2" cx="42" cy="150" r="14" filter="url(#glow)"/>
+    <!-- Cell (2,2) X3 -->
+    <g filter="url(#glow)">
+      <path class="mark-x x3" d="M137 137 L163 163"/>
+      <path class="mark-x x3" d="M163 137 L137 163"/>
+    </g>
+
+    <!-- Diagonal Win Strike -->
+    <line class="win-line wl" x1="22" y1="22" x2="170" y2="170"/>
+  </g>
+</svg>

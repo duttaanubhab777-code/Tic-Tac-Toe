@@ -62,25 +62,66 @@
                     <stop offset=".5" stop-color="#8b5cf6" />
                     <stop offset="1" stop-color="#22d3ee" />
                 </linearGradient>
+                <linearGradient id="gt" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffe259" />
+                    <stop offset="55%" stop-color="#ffb347" />
+                    <stop offset="100%" stop-color="#ff6b35" />
+                </linearGradient>
+                <linearGradient id="gc" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#22d3ee" />
+                    <stop offset="50%" stop-color="#8b5cf6" />
+                    <stop offset="100%" stop-color="#ff4d8d" />
+                </linearGradient>
             </defs>
         </svg>
 
         <header>
-            <h1>Tic-Tac-Toe</h1>
+            <div class="brand">
+                <img
+                    class="brand-icon"
+                    src="icons/favicon.png"
+                    alt=""
+                    width="34"
+                    height="34"
+                />
+                <h1>Tic-Tac-Toe</h1>
+            </div>
             <div class="tools">
-                <button class="ib hide" id="inst" aria-label="Install app">
-                    ⬇️
+                <button
+                    class="ib hide"
+                    id="inst"
+                    aria-label="Install app"
+                    title="Install app"
+                >
+                    <svg
+                        class="ico ico-dl"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.1"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <g class="arrow">
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </g>
+                    </svg>
                 </button>
-                <button class="ib" id="snd" aria-label="Toggle sound">
-                    🔊
-                </button>
+                <button
+                    class="ib"
+                    id="snd"
+                    aria-label="Toggle sound"
+                    title="Toggle sound"
+                ></button>
                 <button
                     class="ib"
                     id="theme"
                     aria-label="Toggle dark and light mode"
-                >
-                    ☀️
-                </button>
+                    title="Toggle theme"
+                ></button>
             </div>
         </header>
 
@@ -89,16 +130,61 @@
                 <img
                     class="hero"
                     src="icons/icon-192.png"
-                    alt="Arcade Tac arcade machine"
-                    width="88"
-                    height="88"
+                    alt="Tic-Tac-Toe neon logo"
+                    width="92"
+                    height="92"
                 />
                 <p class="lb">Mode</p>
                 <div class="seg" id="md">
-                    <button data-v="pvp" class="on">2 Players</button
-                    ><button data-v="cpu">vs Computer</button
+                    <button data-v="pvp" class="on">
+                        <svg
+                            class="seg-ico"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.1"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                        <span>2 Players</span></button
+                    ><button data-v="cpu">
+                        <svg
+                            class="seg-ico"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.1"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <rect x="4" y="4" width="16" height="16" rx="3" />
+                            <rect x="9" y="9" width="6" height="6" rx="1" />
+                            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
+                        </svg>
+                        <span>vs Computer</span></button
                     ><button data-v="online" disabled>
-                        Online<small>soon</small>
+                        <svg
+                            class="seg-ico"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.1"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="2" y1="12" x2="22" y2="12" />
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                        </svg>
+                        <span>Online<small>soon</small></span>
                     </button>
                 </div>
                 <label
@@ -138,7 +224,17 @@
                     ><button data-v="3" class="on">3</button
                     ><button data-v="5">5</button><button data-v="7">7</button>
                 </div>
-                <button class="btn" id="start">Start game</button>
+                <button class="btn" id="start">
+                    <svg
+                        class="btn-ico ico-play"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                    >
+                        <path d="M7 4.77a1.5 1.5 0 0 1 2.26-1.29l11.2 6.73a1.5 1.5 0 0 1 0 2.58l-11.2 6.73A1.5 1.5 0 0 1 7 18.23V4.77z" />
+                    </svg>
+                    <span>Start game</span>
+                </button>
             </section>
 
             <section id="game" class="card hide">
@@ -154,8 +250,45 @@
                     </svg>
                 </div>
                 <div class="row">
-                    <button class="btn ghost" id="rs">Restart match</button>
-                    <button class="btn ghost" id="st">New series</button>
+                    <button class="btn ghost" id="rs">
+                        <svg
+                            class="btn-ico ico-spin"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                            <path d="M3 3v5h5" />
+                        </svg>
+                        <span>Restart match</span>
+                    </button>
+                    <button class="btn ghost" id="st">
+                        <svg
+                            class="btn-ico"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <line x1="4" y1="21" x2="4" y2="14" />
+                            <line x1="4" y1="10" x2="4" y2="3" />
+                            <line x1="12" y1="21" x2="12" y2="12" />
+                            <line x1="12" y1="8" x2="12" y2="3" />
+                            <line x1="20" y1="21" x2="20" y2="16" />
+                            <line x1="20" y1="12" x2="20" y2="3" />
+                            <line x1="1" y1="14" x2="7" y2="14" />
+                            <line x1="9" y1="8" x2="15" y2="8" />
+                            <line x1="17" y1="16" x2="23" y2="16" />
+                        </svg>
+                        <span>New series</span>
+                    </button>
                 </div>
             </section>
         </main>

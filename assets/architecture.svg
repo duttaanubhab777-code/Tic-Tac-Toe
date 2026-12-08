@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 370" width="900" height="370" role="img" aria-label="Arcade Tac Architecture and Game Flow Animated Diagram">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0820"/>
+      <stop offset="100%" stop-color="#191140"/>
+    </linearGradient>
+    <linearGradient id="gPink" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff4d8d"/>
+      <stop offset="100%" stop-color="#ffb347"/>
+    </linearGradient>
+    <linearGradient id="gCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="gMain" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="50%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#ff4d8d"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .hd { font: 800 15px 'Segoe UI', system-ui, sans-serif; fill: #f4f1ff; }
+      .tx { font: 500 11.5px 'Segoe UI', system-ui, sans-serif; fill: #b4acd8; }
+      .lbl { font: 700 11px 'Segoe UI', system-ui, sans-serif; fill: #22d3ee; letter-spacing: 0.8px; text-transform: uppercase; }
+      .wire { fill: none; stroke: rgba(169,161,214,0.38); stroke-width: 2.2; stroke-dasharray: 6 6; }
+      .wire-anim { animation: dash 1.8s linear infinite; }
+      @keyframes dash { to { stroke-dashoffset: -24; } }
+    </style>
+  </defs>
+
+  <rect width="900" height="370" rx="20" fill="url(#bg)"/>
+  <rect x="1" y="1" width="898" height="368" rx="19" fill="none" stroke="rgba(139,92,246,0.35)" stroke-width="1.8"/>
+
+  <!-- Diagram Header -->
+  <text class="lbl" x="32" y="34">SYSTEM ARCHITECTURE &amp; GAME FLOW</text>
+  <line x1="32" y1="44" x2="868" y2="44" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+
+  <!-- Connector Paths -->
+  <path id="p1" class="wire wire-anim" d="M235 125 L320 125"/>
+  <path id="p2" class="wire wire-anim" d="M580 125 L665 125"/>
+  <path id="p3" class="wire wire-anim" d="M450 184 L450 232"/>
+  <path id="p4" class="wire wire-anim" d="M380 184 C380 212, 165 202, 165 232"/>
+  <path id="p5" class="wire wire-anim" d="M520 184 C520 212, 735 202, 735 232"/>
+
+  <!-- Animated Data Packets -->
+  <circle r="4.5" fill="#22d3ee" filter="url(#glow)">
+    <animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion>
+  </circle>
+  <circle r="4.5" fill="#ff4d8d" filter="url(#glow)">
+    <animateMotion dur="1.8s" begin="0.4s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion>
+  </circle>
+  <circle r="4.5" fill="#8b5cf6" filter="url(#glow)">
+    <animateMotion dur="1.6s" begin="0.2s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion>
+  </circle>
+  <circle r="4" fill="#ffb347" filter="url(#glow)">
+    <animateMotion dur="2.2s" begin="0.6s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion>
+  </circle>
+  <circle r="4" fill="#22d3ee" filter="url(#glow)">
+    <animateMotion dur="2.2s" begin="0.9s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion>
+  </circle>
+
+  <!-- Node 1: Setup & Persistence -->
+  <g transform="translate(32, 74)">
+    <rect width="203" height="106" rx="16" fill="rgba(255,255,255,0.05)" stroke="url(#gCyan)" stroke-width="1.6"/>
+    <text class="hd" x="18" y="32">Setup &amp; State</text>
+    <text class="tx" x="18" y="54">• Player names &amp; X / O pick</text>
+    <text class="tx" x="18" y="72">• Series length (1, 3, 5, 7)</text>
+    <text class="tx" x="18" y="90">• localStorage + Theme/Mute</text>
+  </g>
+
+  <!-- Node 2: Core Game Engine -->
+  <g transform="translate(320, 68)">
+    <rect width="260" height="116" rx="18" fill="rgba(139,92,246,0.14)" stroke="url(#gMain)" stroke-width="2"/>
+    <circle cx="238" cy="24" r="5" fill="#22d3ee">
+      <animate attributeName="r" values="4;6.5;4" dur="1.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.6;1;0.6" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <text class="hd" x="20" y="34">Core Engine · play(i, ai)</text>
+    <text class="tx" x="20" y="58">• Single move entry point (app.js)</text>
+    <text class="tx" x="20" y="76">• Alternating fair first move</text>
+    <text class="tx" x="20" y="94">• 8-line win &amp; full-board draw check</text>
+  </g>
+
+  <!-- Node 3: Scoreboard & Effects -->
+  <g transform="translate(665, 74)">
+    <rect width="203" height="106" rx="16" fill="rgba(255,255,255,0.05)" stroke="url(#gPink)" stroke-width="1.6"/>
+    <text class="hd" x="18" y="32">UI &amp; Feedback</text>
+    <text class="tx" x="18" y="54">• Animated SVG marks &amp; icons</text>
+    <text class="tx" x="18" y="72">• Web Audio tones + Confetti</text>
+    <text class="tx" x="18" y="90">• Series modal &amp; Web Share API</text>
+  </g>
+
+  <!-- Bottom Row: Opponents + PWA -->
+  <g transform="translate(46, 232)">
+    <rect width="238" height="104" rx="16" fill="rgba(255,255,255,0.04)" stroke="rgba(255,179,71,0.55)" stroke-width="1.5"/>
+    <text class="hd" x="18" y="32">Opponents &amp; Modes</text>
+    <text class="tx" x="18" y="54">• 2 Players (Local PvP)</text>
+    <text class="tx" x="18" y="72">• vs Computer (Lv1 – Lv5)</text>
+    <text class="tx" x="18" y="90">• Online slot (hooks into play())</text>
+  </g>
+
+  <g transform="translate(318, 232)">
+    <rect width="264" height="104" rx="16" fill="rgba(255,255,255,0.04)" stroke="rgba(139,92,246,0.65)" stroke-width="1.5"/>
+    <text class="hd" x="18" y="32">Minimax AI Engine</text>
+    <text class="tx" x="18" y="54">• Lv1 Rookie → Lv4 Expert (mistake %)</text>
+    <text class="tx" x="18" y="72">• Lv5 Genius: full depth minimax</text>
+    <text class="tx" x="18" y="90">• Unbeatable optimal move selection</text>
+  </g>
+
+  <g transform="translate(616, 232)">
+    <rect width="238" height="104" rx="16" fill="rgba(255,255,255,0.04)" stroke="rgba(34,211,238,0.55)" stroke-width="1.5"/>
+    <text class="hd" x="18" y="32">Offline-First PWA</text>
+    <text class="tx" x="18" y="54">• sw.js cache-first + bg refresh</text>
+    <text class="tx" x="18" y="72">• manifest.json + maskable icons</text>
+    <text class="tx" x="18" y="90">• One-tap install prompt</text>
+  </g>
+</svg>

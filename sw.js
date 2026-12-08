@@ -1,11 +1,12 @@
 /* Service worker — Created by Anubhab Dutta. Bump V after changing any file so users get the update. */
-const V = "ttt-v3",
+const V = "ttt-v4",
     ASSETS = [
         "./",
         "index.html",
         "style.css",
         "app.js",
         "manifest.json",
+        "icons/favicon.png",
         "icons/icon-192.png",
         "icons/icon-512.png",
         "icons/maskable-512.png",
